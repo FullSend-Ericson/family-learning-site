@@ -1,0 +1,80 @@
+/* Copyright (c) 2026 Ericson Gu */
+/* This program is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0), see LICENSE. */
+/* Design tokens of the exam site: direction A "方格本" (exercise book and red pen), chosen by the owner.
+   Rules and components: docs/design-system.md. New CSS takes colours, sizes, spacing, radius and type from here only.
+   Plain custom properties (no color-mix, no :has), so older iPads show the same. Existing files (ui.css, ex.css ...) move over in
+   Duet item 5 (B3); until then they keep their own variables. Names: --color-*, --ink-* (marking inks), --font-*, --text-*, --space-*, --radius-*, --size-*. */
+:root{
+  /* paper and ink */
+  --color-desk:#e9edf3;          /* behind the paper */
+  --color-paper:#fcfdff;         /* panels, the page of the exercise book */
+  --color-grid:rgba(31,78,156,.07);  /* the squares on the paper */
+  --color-rule:#c9d3e3;          /* borders, dividers */
+  --color-tint:#eef2f8;          /* quiet fills: list rows, table head */
+  --color-field:rgba(255,255,255,.75);  /* answer fields and boxes on the squared paper: the grid shows through a little */
+  --color-ink:#1c2a44;           /* text */
+  --color-pencil:#56627a;        /* secondary text (6.0:1 on paper) */
+  --color-faint:#6b7588;         /* hints, placeholders (4.6:1 on paper; never on the desk colour) */
+  --color-accent:#1f4e9c;        /* ink blue: main button, answer line, focus */
+  --color-on-accent:#ffffff;
+  --color-accent-soft:#e6edf8;
+  --color-focus-ring:rgba(31,78,156,.24);
+  /* marking: red is only for marks (ticks, crosses, a parent's decision), never for decoration */
+  --color-pen:#c8322b;           /* the red pen */
+  --color-ok:#1d7a4c;  --color-ok-soft:#e5f3ec;
+  --color-bad:#c8322b; --color-bad-soft:#fdecea;
+  --color-half:#8a5a0a; --color-half-soft:#fff6d9;   /* open, waiting, partly right */
+  --color-ai:#5b4aa8;  --color-ai-soft:#f1effa;      /* AI suggestions until a parent confirms */
+  --color-empty:#d6deea;         /* not started, progress track */
+  /* marking inks: the same five on the screen and in the PDF, used for nothing else (development-design.md 7) */
+  --ink-answer1:#1f4e9c;         /* the child's first answer (ink blue) */
+  --ink-mark1:#c8322b;           /* the first marking (red pen) */
+  --ink-fix:#0f6e6e;             /* the child's correction */
+  --ink-mark2:#a8481a;           /* the second marking */
+  --ink-key:#1d7a4c;             /* the right answer */
+
+  /* type: system fonts only (nothing to download on the iPad) */
+  --font-ui:"Avenir Next","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
+  --font-text:"Iowan Old Style","Songti SC","Noto Serif SC",Georgia,serif;   /* problem text, like a printed book */
+  --font-num:"Avenir Next",-apple-system,"Segoe UI",sans-serif;              /* answers: tabular figures */
+  --font-hand:"Bradley Hand","Noteworthy","Kaiti SC","STKaiti",cursive;       /* the parent's red-pen notes, ticks */
+  /* scale 1.2 from 16 px (Bringhurst: few sizes, each with a job) */
+  --text-xs:13px; --text-sm:15px; --text-md:17px; --text-lg:20px; --text-xl:24px; --text-2xl:30px; --text-num:30px;
+  --leading-ui:1.45; --leading-text:1.6;      /* serif text gets more line height */
+  --measure:68ch;                             /* longest line of running text */
+
+  /* space: 4 px steps */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px;
+  --grid-step:26px;                           /* size of one square on the paper */
+
+  /* shape: small radii, paper is nearly square */
+  --radius-1:2px; --radius-2:4px; --radius-3:6px; --radius-pill:999px;
+  --line-1:1px; --line-answer:2px;            /* the line an answer is written on */
+  --shadow-paper:0 1px 0 #c9d3e3,0 10px 24px -18px rgba(28,42,68,.45);
+  --shadow-pop:0 12px 32px rgba(28,42,68,.22);   /* drawers, menus */
+
+  /* touch (D-022) */
+  --size-tap:44px;                            /* every button, link row, select */
+  --size-answer:56px;                         /* answer boxes and the main button on the child's pages */
+  --size-gap-tap:8px;                         /* at least this between two touch targets */
+
+  /* motion: only to show what changed */
+  --motion-fast:120ms; --motion-base:200ms; --ease-out:cubic-bezier(.2,.7,.3,1);
+  color-scheme:light;
+}
+/* the new parent pages (parent-v2/): blue-grey, D-043; used nowhere else. The child's pages keep the values above. */
+:root{
+  --pv-page:#f3f5f8; --pv-menu:#e6ebf2; --pv-card:#ffffff; --pv-quiet:#e8eef6; --pv-block:#dbe5f2; --pv-dark:#27395a;
+  --pv-ink:#1e2a3c; --pv-ink-2:#3b475a; --pv-on-dark:#ffffff;
+  --pv-main:#35588c; --pv-line:#e0e5ec; --pv-edge:#c5cedb; --pv-ring:#bfcfe4; --pv-ring-focus:rgba(58,95,150,.35);
+  --pv-map-none:#ebedf1; --pv-map-fix:#eba767; --pv-map-fair:#d2deee; --pv-map-good:#9fbadf; --pv-map-master:#36578a;
+  /* names in two languages and the cards of the knowledge points (owner): change them here only */
+  --pv-name:#1b2430; --pv-name-2:#404854; --pv-font-zh:"PingFang SC",-apple-system,sans-serif; --pv-font-west:-apple-system,BlinkMacSystemFont,sans-serif;
+  --pv-tile-low:#ed9799; --pv-tile-mid:#f3d08c; --pv-tile-high:#a6c8e2; --pv-tile-few:#e6e8ec; --pv-tile-pick:#2f5680;
+  --pv-again:#b5560f; --pv-again-bar:#c2620a; --pv-dot-edge:#9aa5b5;
+  --pv-right:#14633c; --pv-right-soft:#e5f3ec; --pv-half:#7a4f08; --pv-half-soft:#fff6d9; --pv-wrong:#a9231c; --pv-wrong-soft:#fdecea;
+  --pv-ai:#5b4aa8; --pv-ai-soft:#f1effa; --pv-hand-paper:#fdfdfb; --pv-shade:rgba(30,42,60,.38); --pv-shadow:0 12px 32px rgba(30,42,60,.22);
+}
+/* light only (owner, D-027): no dark values; the page stays light whatever the system uses. Dark mode later, with its own review. */
+:root{color-scheme:only light}
+@media (prefers-reduced-motion:reduce){:root{--motion-fast:0ms;--motion-base:0ms}}

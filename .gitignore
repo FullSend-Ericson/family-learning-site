@@ -1,0 +1,74 @@
+# 公开仓库：只放程序。内容、答案、账户、记录、密钥一律不进来。
+
+# 运行产生的东西、账户、PIN、答题记录、报告
+/run/
+data/
+records/
+reports/
+uploads/
+backups/
+_backup*/
+users.json
+*.bak
+*.log
+
+# 题库、教材、答案（自编的示例除外，见最后）
+/public/
+/private/
+/media/
+private/
+books/
+mathbooks/
+keys/
+answers/
+content/
+/pipeline/
+*.pdf
+*.epub
+*.djvu
+*.mp3
+*.m4a
+*.wav
+*.mp4
+*.mov
+*.mkv
+*.vtt
+*.srt
+
+# 密钥和凭证
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+id_rsa*
+id_ed25519*
+credentials*.json
+
+# 编译结果、缓存、临时文件
+/bin/
+/p2/bin/
+*.exe
+*.test
+*.out
+tmp/
+/tmp/
+.cache/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
+.smbdelete*
+.idea/
+.vscode/
+.claude/
+
+# 自编的示例书，可以公开
+!/p2/dev/sample/private/
+!/p2/dev/sample/private/keys/
+!/p2/dev/sample/public/books/

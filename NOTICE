@@ -1,0 +1,42 @@
+Copyright (c) 2026 Ericson Gu
+
+== 中文 ==
+
+本仓库仅含应用框架，不含任何第三方版权内容；使用者需自备合法内容。
+
+本程序是自由软件，依 GNU Affero 通用公共许可证第 3 版（AGPL-3.0）授权，全文见 LICENSE。
+本程序不提供任何担保。LICENSE 的英文原文是唯一有法律效力的文本，这里的说明只为方便阅读。
+
+以下组件由他人编写，按各自的许可证使用：见本文件末尾的列表。
+代码和示例里出现的考试、教材名称属于各自的权利人，仅用于说明用途，与本项目没有关联。
+
+== English ==
+
+This repository contains the application framework only and no third-party copyrighted content; users must supply their own lawful content.
+
+This program is free software, licensed under the GNU Affero General Public License, version 3 (AGPL-3.0); the full text is in LICENSE.
+It comes without any warranty. The English text in LICENSE is the only legally binding one; these notes are for convenience.
+
+Some components were written by others and keep their own licences: see the list at the end of this file.
+Names of examinations and textbooks in the code and the sample belong to their owners, are used for description only, and imply no affiliation.
+
+== Français ==
+
+Ce dépôt contient uniquement le cadre de l’application et aucun contenu de tiers protégé par le droit d’auteur ; chaque utilisateur doit fournir ses propres contenus, obtenus légalement.
+
+Ce programme est un logiciel libre, distribué sous la licence publique générale GNU Affero, version 3 (AGPL-3.0) ; le texte complet se trouve dans LICENSE.
+Il est fourni sans aucune garantie. Seul le texte anglais de LICENSE a valeur juridique ; ces explications sont données à titre indicatif.
+
+Certains composants ont été écrits par d’autres et gardent leur propre licence : voir la liste à la fin de ce fichier.
+Les noms d’examens et de manuels cités dans le code et l’exemple appartiennent à leurs titulaires ; ils servent uniquement de description et n’impliquent aucun lien avec ce projet.
+
+== 他人的组件 / Components by others / Composants de tiers ==
+
+- Preact, p2/public/parent-v2/preact.js (bundled and minified / 打包并压缩 / regroupé et minifié)
+  Copyright (c) 2015-present Jason Miller. MIT License: LICENSES/MIT-preact.txt
+- HTM, p2/public/parent-v2/preact.js (bundled and minified / 打包并压缩 / regroupé et minifié)
+  Copyright 2018 Google Inc. Apache License 2.0: LICENSES/Apache-2.0.txt
+- golang.org/x/crypto/scrypt: p2/server-go/scrypt.go follows its structure / 参照它的结构 / en suit la structure
+  Copyright 2012 The Go Authors. BSD 3-Clause License: LICENSES/BSD-3-Clause-Go.txt
+- Source Serif 4, p2/public/fonts/
+  SIL Open Font License 1.1: p2/public/fonts/OFL.txt

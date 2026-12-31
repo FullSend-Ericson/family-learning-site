@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Ericson Gu
+# This program is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0), see LICENSE.
+# Runs the site from the source code in Docker, for trying out and changing the code. Then open http://localhost:8080
+# 用 Docker 从源码运行网站，供试用和修改代码。然后打开 http://localhost:8080
+# Lance le site depuis le code source dans Docker, pour essayer et modifier le code. Ouvrez ensuite http://localhost:8080
+#   docker compose -f p2/dev/compose.yaml up         (main folder / 最外层文件夹 / dossier principal)
+name: cpe-exam-dev
+services:
+  site:
+    image: golang:1.27-alpine
+    working_dir: /src/p2/dev
+    command: ["go", "run", "."]
+    ports:
+      - "8080:8080"
+    volumes:
+      - ../..:/src
+      - gocache:/root/.cache/go-build
+volumes:
+  gocache:

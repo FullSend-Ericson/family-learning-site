@@ -1,0 +1,22 @@
+# Copyright (c) 2026 Ericson Gu
+# This program is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0), see LICENSE.
+# Runs a finished site: bin/exam-server, public/, private/ and data/ beside this file (README.md, section 2).
+# 运行做好的网站：bin/exam-server、public/、private/、data/ 和本文件放在一起（README.zh.md 第 2 节）。
+# Lance un site prêt : bin/exam-server, public/, private/ et data/ à côté de ce fichier (README.fr.md, section 2).
+services:
+  exam:
+    image: alpine:3.20
+    restart: unless-stopped
+    command: ["/bin/sh", "-c", "cp /srv/bin/exam-server /usr/local/bin/ && chmod 755 /usr/local/bin/exam-server && exec /usr/local/bin/exam-server"]
+    environment:
+      - PORT=8080
+      - APP_ROOT=/srv
+      - DATA_DIR=/srv/data
+      - HOME_TZ=Etc/UTC      # your time zone / 你的时区 / votre fuseau horaire: Europe/Paris, Asia/Shanghai ...
+    ports:
+      - "8765:8080"
+    volumes:
+      - ./bin:/srv/bin:ro
+      - ./public:/srv/public:ro
+      - ./private:/srv/private:ro
+      - ./data:/srv/data

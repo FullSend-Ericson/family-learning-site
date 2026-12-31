@@ -1,0 +1,229 @@
+/* Copyright (c) 2026 Ericson Gu */
+/* This program is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0), see LICENSE. */
+/* The child's pages: home, maths contents, exercise page, summary, and the look of the lesson and practice pages.
+   Direction A "方格本" (design-system.md): colours, type, sizes, spacing and radii come only from css/tokens.css. Light only.
+   Loaded after tokens.css, ui.css and the page's own files; html.kid marks a child's page. No :has, no color-mix, no container queries. */
+
+/* the older files (ui.css, math.css, know.css) take their colours and sizes from the tokens on the child's pages (design-system.md 7) */
+html.kid{--bg:var(--color-desk);--card:var(--color-paper);--ink:var(--color-ink);--soft:var(--color-pencil);--faint:var(--color-faint);--line:var(--color-rule);--tint:var(--color-tint);
+ --accent:var(--color-accent);--accent-soft:var(--color-accent-soft);--on-accent:var(--color-on-accent);--ok:var(--color-ok);--ok-soft:var(--color-ok-soft);--half:var(--color-half);--half-soft:var(--color-half-soft);
+ --bad:var(--color-bad);--bad-soft:var(--color-bad-soft);--ai:var(--color-ai);--ai-soft:var(--color-ai-soft);--paper:var(--color-paper);--rule:var(--color-rule);
+ --s1:var(--space-1);--s2:var(--space-2);--s3:var(--space-3);--s4:var(--space-4);--s5:var(--space-5);--s6:var(--space-6);--r1:var(--radius-2);--r2:var(--radius-3);--r3:var(--radius-3);
+ --tap:var(--size-tap);--tapk:var(--size-answer);--shadow:var(--shadow-pop);--ui:var(--font-ui);--serif:var(--font-text);
+ /* math.css */
+ --desk:var(--color-desk);--page:var(--color-paper);--key:var(--color-half);--key-soft:var(--color-half-soft);--fix:var(--ink-fix);--fix-soft:var(--color-tint);
+ --slate:var(--color-pencil);--slate-soft:var(--color-tint);--slate-mid:var(--color-rule);--imp:var(--color-accent);--imp-soft:var(--color-accent-soft);
+ --warn:var(--color-half);--warn-soft:var(--color-half-soft);--r:var(--radius-3);
+ /* know.css */
+ --sheet:var(--color-paper);--first:var(--color-ok);--rd:var(--text-lg);
+ color-scheme:only light}
+html.kid body{background:var(--color-desk);color:var(--color-ink);font:400 var(--text-md)/var(--leading-ui) var(--font-ui)}
+html.kid :focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+/* touch: every select and touch target of a child's page at least 44 px (D-022) */
+html.kid select{-webkit-appearance:none;appearance:none;height:var(--size-tap);min-height:var(--size-tap);padding:0 38px 0 var(--space-3);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);color:var(--color-ink);font:inherit;max-width:100%;
+ background-color:var(--color-paper);background-image:linear-gradient(45deg,transparent 50%,var(--color-pencil) 50%),linear-gradient(135deg,var(--color-pencil) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+html.kid .tool,html.kid .btn,html.kid .lnk,html.kid .nav-i,html.kid .hints .lnk,html.kid .klink,html.kid .chip[data-x],html.kid .xn{min-height:var(--size-tap)}
+html.kid .tool,html.kid .btn{min-width:var(--size-tap);border-radius:var(--radius-3)}
+html.kid .lnk,html.kid .klink{display:inline-flex;align-items:center}
+html.kid .btn.pri,html.kid .u-btn.pri{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
+html.kid .page{font-family:var(--font-text)}
+html.kid .page .fld input{min-height:var(--size-tap)}      /* answer boxes of the problems in a lesson: touch size */
+html.kid .page h2{border-bottom:var(--line-answer) solid var(--color-pen)}
+html.kid #bar,html.kid #nav{background:var(--color-paper)}
+html.kid .ink .itools button,html.kid .ink .msym button,html.kid #protbar button,html.kid #geobar button{min-height:var(--size-tap);min-width:var(--size-tap)}
+
+/* ---------- shared pieces ---------- */
+.k-paper{background-color:var(--color-paper);background-image:linear-gradient(var(--color-grid) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid) 1px,transparent 1px);background-size:var(--grid-step) var(--grid-step);background-position:-1px -1px;
+ border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);box-shadow:var(--shadow-paper);padding:var(--space-5)}
+.k-plain{background:var(--color-paper);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);box-shadow:var(--shadow-paper);padding:var(--space-5)}
+.k-h1{font:600 var(--text-2xl)/1.2 var(--font-ui);margin:0}
+.k-h2{font:600 var(--text-xl)/1.25 var(--font-ui);margin:0}
+.k-h3{font:600 var(--text-md)/1.3 var(--font-ui);margin:0}
+.k-ruled{border-bottom:var(--line-answer) solid var(--color-pen);padding-bottom:2px;display:inline-block}
+.k-s{font-size:var(--text-sm);color:var(--color-pencil)}
+.k-num{font-variant-numeric:tabular-nums}
+.k-row{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+.k-grow{flex:1;min-width:0}
+.k-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--size-tap);min-width:var(--size-tap);padding:0 var(--space-4);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);
+ background:var(--color-paper);color:var(--color-ink);font:600 var(--text-md)/1.2 var(--font-ui);text-decoration:none;white-space:nowrap;cursor:pointer}
+.k-btn.big{min-height:var(--size-answer);font-size:var(--text-lg);padding:0 var(--space-5)}
+.k-btn.main{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
+.k-btn.quiet{border-color:transparent;background:none;color:var(--color-accent)}
+.k-btn:disabled{opacity:.45;cursor:default}
+.k-btn.ic{padding:0;width:var(--size-tap)}
+.k-btn:active{transform:translateY(1px)}
+.k-bar{height:8px;border-radius:var(--radius-pill);background:var(--color-empty);overflow:hidden;min-width:60px}
+.k-bar i{display:block;height:100%;background:var(--color-accent);border-radius:var(--radius-pill)}
+/* status: always a sign and a word */
+.k-tag{display:inline-flex;align-items:center;gap:var(--space-1);padding:2px var(--space-2);border-radius:var(--radius-2);font:600 var(--text-sm)/1.4 var(--font-ui);white-space:nowrap;background:var(--color-tint);color:var(--color-pencil)}
+.k-tag.ok{background:var(--color-ok-soft);color:var(--color-ok)}.k-tag.half{background:var(--color-half-soft);color:var(--color-half)}.k-tag.bad{background:var(--color-bad-soft);color:var(--color-bad)}.k-tag.acc{background:var(--color-accent-soft);color:var(--color-accent)}
+.k-st{flex:none;width:22px;text-align:center;font:700 var(--text-md)/1 var(--font-ui)}.k-st.c{color:var(--color-ok)}.k-st.h{color:var(--color-half)}.k-st.w{color:var(--color-bad)}.k-st.n{color:var(--color-faint)}
+.k-status{padding:var(--space-3) var(--space-4);border-left:4px solid var(--color-half);background:var(--color-half-soft);border-radius:var(--radius-2)}
+.k-status.ok{border-color:var(--color-ok);background:var(--color-ok-soft)}.k-status.bad{border-color:var(--color-bad);background:var(--color-bad-soft)}.k-status.acc{border-color:var(--color-accent);background:var(--color-accent-soft)}
+.k-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2)}
+.k-item{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:var(--size-tap);padding:var(--space-2) var(--space-3);border:0;border-radius:var(--radius-2);background:var(--color-tint);color:var(--color-ink);text-align:left;font:inherit}
+button.k-item{cursor:pointer}
+.k-item[aria-current="true"]{background:var(--color-paper);box-shadow:inset 0 0 0 2px var(--color-accent)}
+.k-msg{color:var(--color-pencil);font-size:var(--text-sm)}.k-msg.err{color:var(--color-bad)}
+.k-load{padding:var(--space-6);color:var(--color-pencil);text-align:center}
+
+/* ---------- home page ---------- */
+.k-app{min-height:100vh;display:flex;flex-direction:column}
+.k-tbanner{background:var(--color-half);color:var(--color-on-accent);font:700 var(--text-sm)/26px var(--font-ui);height:26px;text-align:center}
+body.hasban #app{height:calc(100% - 26px)}
+.k-top{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-4);padding-left:max(var(--space-4),env(safe-area-inset-left));background:var(--color-paper);border-bottom:var(--line-1) solid var(--color-rule);min-height:calc(var(--size-tap) + var(--space-4));flex-wrap:wrap}
+.k-brand{font:600 var(--text-lg)/1.2 var(--font-ui)}
+.k-main{flex:1;padding:var(--space-5) var(--space-4) var(--space-7)}
+.k-col{max-width:900px;margin:0 auto;display:grid;gap:var(--space-5)}
+.k-two{display:grid;gap:var(--space-5);grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));align-items:start}
+.k-card{display:grid;gap:var(--space-3);min-width:0}
+.k-home .k-paper,.k-home .k-plain{padding:var(--space-5)}
+.k-due.late{color:var(--color-bad);font-weight:600}
+.k-note{font:italic 400 var(--text-md)/var(--leading-text) var(--font-text);color:var(--color-ink);margin:0}
+.k-goal{display:grid;gap:var(--space-2)}
+.k-goal b{font:600 var(--text-2xl)/1.1 var(--font-num);font-variant-numeric:tabular-nums}
+.k-days{display:flex;gap:var(--space-2)}
+.k-days span{width:34px;height:34px;border-radius:var(--radius-pill);display:flex;align-items:center;justify-content:center;background:var(--color-tint);color:var(--color-pencil);font:600 var(--text-sm)/1 var(--font-ui)}
+.k-days span.on{background:var(--color-accent);color:var(--color-on-accent)}
+.k-days span.today{box-shadow:0 0 0 2px var(--color-paper),0 0 0 4px var(--color-accent)}
+.k-books{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.k-book{display:flex;align-items:center;gap:var(--space-3);min-height:84px;padding:var(--space-3) var(--space-4);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);background:var(--color-paper);color:var(--color-ink);text-align:left;text-decoration:none;font:inherit;box-shadow:var(--shadow-paper)}
+.k-book img{width:44px;height:58px;object-fit:cover;border-radius:var(--radius-1);flex:none}
+.k-book .k-ico{width:44px;height:58px;flex:none;border-radius:var(--radius-1);background:var(--color-accent-soft);color:var(--color-accent);display:flex;align-items:center;justify-content:center;font:600 var(--text-lg)/1 var(--font-ui)}
+.k-sub{font:600 var(--text-sm)/1.3 var(--font-ui);color:var(--color-pencil);margin:var(--space-2) 0}
+
+/* ---------- maths contents ---------- */
+.k-toc{max-width:900px;margin:0 auto;padding:var(--space-5) var(--space-4) var(--space-7);display:grid;gap:var(--space-4)}
+.k-ch{padding:0;overflow:hidden}
+.k-ch>summary{list-style:none;display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-5);min-height:var(--size-answer);cursor:pointer}
+.k-ch>summary::-webkit-details-marker{display:none}
+.k-ch .n{font:600 var(--text-xl)/1 var(--font-ui);color:var(--color-accent);width:36px;flex:none}
+.k-ch .arr{color:var(--color-pencil);transition:transform var(--motion-fast) var(--ease-out)}
+.k-ch[open] .arr{transform:rotate(90deg)}
+.k-ch .k-list{padding:0 var(--space-5) var(--space-5)}
+.k-sec{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
+.k-sec .k-item{flex:1;min-width:220px;min-height:var(--size-tap)}
+.k-sec .k-item b{width:40px;flex:none}
+.k-sec .k-btn{min-width:72px}
+
+/* ---------- the exercise page ---------- */
+body.kx-page #bar,body.kx-page #nav,body.kx-page #navbtn{display:none}
+body.kx-page #main{background:var(--color-desk);scroll-padding:calc(var(--size-tap) + var(--space-5)) 0 calc(var(--size-tap) + var(--space-5))}
+.kx-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-4);padding-left:max(var(--space-4),env(safe-area-inset-left));background:var(--color-paper);border-bottom:var(--line-1) solid var(--color-rule);min-height:calc(var(--size-tap) + var(--space-4))}
+.kx-top .k-bar{flex:1}
+.kx-pos{font:600 var(--text-md)/1 var(--font-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kx-body{max-width:780px;margin:0 auto;padding:var(--space-5) var(--space-4) 140px;display:grid;gap:var(--space-4);min-width:0}
+.kx-body>*{min-width:0}
+.kx-list{position:relative}
+.kx-pop{position:absolute;right:0;top:calc(100% + var(--space-2));z-index:6;width:min(360px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;background:var(--color-paper);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);box-shadow:var(--shadow-pop);padding:var(--space-3)}
+.kq .hints{display:grid;gap:var(--space-2)}
+.kq .hint{background:var(--color-half-soft);box-shadow:inset 4px 0 0 var(--color-half);border-radius:var(--radius-2);padding:var(--space-2) var(--space-3);font:400 var(--text-md)/var(--leading-ui) var(--font-ui)}
+/* answer on a line, big numbers */
+.kq .ans{background:none;border:0;padding:0;margin:0;font:400 var(--text-lg)/1.3 var(--font-text)}
+.kq .ans .part{gap:var(--space-4);padding:var(--space-2) 0}
+.kq .fld{gap:var(--space-2);flex-wrap:wrap;max-width:100%}
+.kq .fld .flab{font:italic 600 var(--text-xl)/1.2 var(--font-text);white-space:normal}
+.kq .fld input{width:7em;max-width:100%;min-height:var(--size-answer);padding:0 var(--space-3);border:0;border-bottom:var(--line-answer) solid var(--color-accent);border-radius:0;background:var(--color-field);color:var(--color-ink);
+ font:600 var(--text-num)/1 var(--font-num);font-variant-numeric:tabular-nums}
+.kq .fld input.set{width:10em}
+.kq .fld input:focus{outline:none;background:var(--color-accent-soft);box-shadow:0 2px 0 var(--color-accent)}
+.kq .fld input:disabled{background:var(--color-field);color:var(--color-ink);-webkit-text-fill-color:var(--color-ink);opacity:1}
+.kq .fld .unit{font:600 var(--text-xl)/1 var(--font-num);color:var(--color-pencil)}
+.kq .fld .pv{font-size:var(--text-sm);color:var(--color-pencil)}
+.kq .fld .mk{font:700 var(--text-num)/1 var(--font-hand);color:var(--color-pen);min-width:1.2em;text-align:center}
+.kq .fld.ok input{border-bottom-color:var(--color-ok);background:var(--color-field)}
+.kq .fld.bad input{border-bottom-color:var(--color-bad);background:var(--color-bad-soft)}
+.kq .fld.ok .mk{color:var(--color-ok)}.kq .fld.bad .mk{color:var(--color-bad)}
+.kq .choice button{min-height:var(--size-tap);min-width:var(--size-tap);padding:0 var(--space-3);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);background:var(--color-paper);font:600 var(--text-md)/1 var(--font-ui)}
+.kq .choice button[aria-pressed="true"]{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
+.kx-why{color:var(--color-bad);font-size:var(--text-sm);margin:0}
+/* the maths keypad */
+.k-key{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--size-gap-tap);max-width:560px;margin-top:var(--space-3)}
+.k-key button{min-height:var(--size-answer);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);background:var(--color-paper);color:var(--color-ink);font:600 var(--text-xl)/1 var(--font-num);box-shadow:var(--shadow-paper);touch-action:manipulation;-webkit-tap-highlight-color:transparent;padding:0}
+.k-key button.op{color:var(--color-accent)}
+.k-key button.wide{grid-column:span 2;font-size:var(--text-md)}
+.k-key.fx{grid-template-columns:repeat(8,minmax(0,1fr));max-width:640px;margin-bottom:var(--space-3)}
+.k-key.fx :is([data-ins=π],[data-ins=∪]){font-family:var(--font-text)}
+.fx-i{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:inherit}      /* < > ∞ [ ] or */
+.k-key.fx .let{font-family:var(--font-text);background:var(--color-accent-soft)}
+.k-key.fx sup,.k-key.fx sub{font-size:.62em;line-height:0}.k-key.fx .word{font-family:var(--font-text);font-size:var(--text-lg);padding:0}
+.fx-b{display:inline-block;width:.62em;height:.72em;border:2px solid currentColor;border-radius:2px;vertical-align:-.05em}
+.fx-f{display:inline-grid;gap:3px;justify-items:center;font-size:.72em}.fx-f .fx-b+.fx-b{position:relative;margin-top:3px}.fx-f .fx-b+.fx-b::before{content:"";position:absolute;left:-.35em;right:-.35em;top:-6px;border-top:2px solid currentColor}
+.kq .fld input.fx,html.kid .page .fld input.fx{width:15em;max-width:100%;font-size:var(--text-xl)}
+.kq .fld:has(.fx),html.kid .page .fld:has(.fx){display:flex;flex:1 1 0;min-width:min(100%,17em)}
+.kq .fld input.fx~.pv,html.kid .page .fld input.fx~.pv{font-size:var(--text-xl);color:var(--color-ink);min-height:var(--size-answer);display:inline-flex;align-items:center;padding:0 var(--space-2);overflow-x:auto;max-width:100%}
+.prob .ans:not(.focus) .k-key.fx{display:none}      /* in a lesson the keys come with the box that is being used */
+.kx-kbd{margin-top:var(--space-2)}
+/* working */
+.kx-work{border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);background:var(--color-paper)}
+.kx-work>summary{min-height:var(--size-tap);display:flex;align-items:center;gap:var(--space-2);padding:0 var(--space-4);font-weight:600;color:var(--color-accent);cursor:pointer;list-style:none}
+.kx-work>summary::-webkit-details-marker{display:none}
+.kx-work .in{padding:0 var(--space-4) var(--space-4);display:grid;gap:var(--space-3);min-width:0}
+.kx-work .photos{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:flex-end}
+.kx-work .photos img{max-width:180px;max-height:180px;border-radius:var(--radius-2);border:var(--line-1) solid var(--color-rule)}
+.kx-work .photos label.btn{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--size-tap);padding:0 var(--space-4);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);background:var(--color-paper);font-weight:600;cursor:pointer}
+.kx-from{border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);background:var(--color-paper);padding:var(--space-4);display:grid;gap:var(--space-2)}
+.kx-from .hand{font:600 var(--text-lg)/1.4 var(--font-hand);color:var(--color-pen)}
+.kq .sol{background:var(--color-paper);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3)}
+.kq .anabox{background:var(--color-ai-soft);border:var(--line-1) dashed var(--color-ai);border-radius:var(--radius-3);padding:var(--space-3) var(--space-4)}
+/* the bar fixed at the bottom */
+.k-foot{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;padding:var(--space-3) var(--space-5);padding-bottom:max(var(--space-3),env(safe-area-inset-bottom));background:var(--color-paper);border-top:var(--line-1) solid var(--color-rule);box-shadow:var(--shadow-pop)}
+.k-foot.ok{background:var(--color-ok-soft);border-top:4px solid var(--color-ok)}
+.k-foot.bad{background:var(--color-bad-soft);border-top:4px solid var(--color-bad)}
+.k-foot.half{background:var(--color-half-soft);border-top:4px solid var(--color-half)}
+.k-foot.acc{background:var(--color-accent-soft);border-top:4px solid var(--color-accent)}
+.k-say{display:flex;align-items:center;gap:var(--space-2);font:600 var(--text-lg)/1.3 var(--font-ui);min-width:0;flex:1}
+.k-foot.ok .k-say{color:var(--color-ok)}.k-foot.bad .k-say{color:var(--color-bad)}.k-foot.half .k-say{color:var(--color-half)}
+.k-say .sign{font:700 var(--text-num)/1 var(--font-hand);color:var(--color-pen)}
+.k-foot .k-msg{flex-basis:100%;order:3}
+.k-foot .k-btn{min-height:var(--size-answer);font-size:var(--text-lg);padding:0 var(--space-5)}
+/* the whole set on one page (math/sheet.js): questions, tries, marks */
+.kx-body .kq{display:grid;gap:var(--space-3);scroll-margin-top:var(--space-2)}
+.kx-body .kq>*{min-width:0}
+.kx-body .kq.kx{border-color:var(--color-accent);box-shadow:0 0 0 1px var(--color-accent),var(--shadow-paper)}
+.kx-body{padding-bottom:var(--space-7)}
+.kq .k-foot{position:sticky;bottom:0;margin:0 calc(-1*var(--space-5)) calc(-1*var(--space-5));padding:var(--space-3) var(--space-5);box-shadow:none;border-radius:0 0 var(--radius-3) var(--radius-3)}
+.kq .ans .part{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4);padding:var(--space-1) 0}
+/* summary */
+.k-sum{display:grid;gap:var(--space-4)}
+.k-sum dl{display:grid;grid-template-columns:auto 1fr;gap:var(--space-2) var(--space-4);margin:0;align-items:baseline}
+.k-sum dt{font:600 var(--text-2xl)/1 var(--font-num);font-variant-numeric:tabular-nums;text-align:right}
+.k-sum dd{margin:0}
+/* the card in the lesson that leads to the exercises */
+.k-excard{display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap;margin:var(--space-6) 0 var(--space-5);padding:var(--space-4) var(--space-5);font-family:var(--font-ui);clear:both}
+.k-excard .k-bar{width:160px}
+
+@media (max-width:640px){.kx-top{gap:var(--space-2);padding:var(--space-2)}.kx-top .rd{display:none}.k-foot{padding:var(--space-2) var(--space-3)}.k-key{gap:6px}.k-key.fx,.fx-i{grid-template-columns:repeat(6,minmax(0,1fr))}.k-paper,.k-plain{padding:var(--space-4)}}
+@media (prefers-reduced-motion:reduce){.k-ch .arr{transition:none}}
+/* the practice pages (#know): the buttons of one question sit in the bar at the bottom */
+html.kid .desk.know{padding-bottom:120px}
+html.kid .desk.know .ex .eb>.acts{position:fixed;left:0;right:0;bottom:0;z-index:8;margin:0;display:flex;flex-wrap:wrap;gap:var(--space-3);justify-content:flex-end;padding:var(--space-3) var(--space-5);padding-bottom:max(var(--space-3),env(safe-area-inset-bottom));background:var(--color-paper);border-top:var(--line-1) solid var(--color-rule);box-shadow:var(--shadow-pop)}
+html.kid .desk.know .ex .eb>.acts .btn{min-height:var(--size-answer);font-size:var(--text-lg);padding:0 var(--space-5)}
+html.kid .desk.know .ex .fld input{min-height:var(--size-answer);font:600 var(--text-xl)/1 var(--font-num);border:0;border-bottom:var(--line-answer) solid var(--color-accent);border-radius:0;background:var(--color-field)}
+html.kid .desk.know .ex .fld.bad input{border-bottom-color:var(--color-bad);background:var(--color-bad-soft)}
+html.kid .desk.know .ex .fld.ok input{border-bottom-color:var(--color-ok)}
+
+/* the Books button of the maths pages: the same look as the English and French top bar (index.html .bookbtn) */
+html.kid #bar .bookbtn{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--size-tap,44px);padding:3px var(--space-3) 3px 4px;border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-2);background:var(--color-paper);color:var(--color-ink);font:inherit;font-weight:700;text-decoration:none;max-width:340px;box-sizing:border-box}
+html.kid #bar .bookbtn img{width:28px;height:38px;object-fit:cover;border-radius:var(--radius-1);box-shadow:0 0 0 1px var(--color-rule)}
+html.kid #bar .bookbtn .bbt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.kid #bar .bookbtn .bbc{font-weight:400;font-size:var(--text-sm);color:var(--color-pencil);border-left:var(--line-1) solid var(--color-rule);padding-left:var(--space-2)}
+html.kid #bar .bookbtn:hover{border-color:var(--color-accent)}
+/* the maths top bar on one row (iPad portrait and narrower, math.css): no button is pressed narrower than its text;
+   only the book title in the Books button gives way, with … */
+html.kid #bar>*{flex-shrink:0}
+html.kid #bar>.grow{flex-shrink:1;min-width:0}
+html.kid #bar .bookbtn{flex-shrink:1;min-width:0}
+html.kid #bar .bookbtn img,html.kid #bar .bookbtn .bbc{flex-shrink:0}
+html.kid #bar .bookbtn .bbt{min-width:0;flex:0 1 auto}
+
+/* the language of buttons and explanations (js/kid-top.js): French, with the English below it when both are chosen */
+.k-lang-msg{color:var(--color-bad);font:600 var(--text-sm)/1.3 var(--font-ui);max-width:38ch}
+html.kid .bi{display:inline-flex;flex-direction:column;align-items:inherit;text-align:inherit;vertical-align:middle;max-width:100%;line-height:1.2;font-size:max(16px,1em);white-space:normal} html.kid .bi .cn{font-size:max(15px,.9em);font-weight:400;margin-top:1px}
+html.kid :is(button,.k-btn,.k-tag,.tool) .bi{align-items:center;text-align:center} html.kid .k-btn .bi{padding:4px 0}
+html.kid[data-ui=both] #bar .tool{padding-left:var(--space-2);padding-right:var(--space-2)} html.kid[data-ui=both] #bar .bookbtn .bbc .bi{white-space:nowrap}
+@media(max-width:800px){html.kid #bar .bookbtn{flex-shrink:0} html.kid #bar .bookbtn .bbt{display:none} html.kid #bar{gap:var(--space-1)} html.kid #bar .tool{padding-left:var(--space-2);padding-right:var(--space-2)} html.kid #bar .k-lang{padding:0 26px 0 var(--space-2);background-position:calc(100% - 14px) 50%,calc(100% - 8px) 50%}}      /* the cover and "Books" stay; the title is in the label */
+@media(max-width:900px){html.kid[data-ui=both] #bar .bookbtn{flex-shrink:0} html.kid[data-ui=both] #bar .bookbtn .bbt{display:none} html.kid[data-ui=both] #bar{gap:var(--space-1);flex-wrap:wrap;overflow-x:visible} html.kid[data-ui=both] #bar [data-act=out]{margin-left:auto} html.kid[data-ui=both] #bar .k-lang{padding:0 26px 0 var(--space-2);background-position:calc(100% - 14px) 50%,calc(100% - 8px) 50%}}
+/* the bar of the protractor, ruler and set squares: above the foot when that is at the bottom; on wide screens at the left, as Skip and Hand in are at the right and scroll with the page */
+@media (min-width:1100px){html.kid body:has(#kfoot) :is(#protbar,#geobar){left:16px;transform:none}}
+html.kid body:has(#kfoot) :is(#protbar,#geobar){bottom:calc(96px + env(safe-area-inset-bottom))}

@@ -1,0 +1,14 @@
+/* Copyright (c) 2026 Ericson Gu */
+/* This program is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0), see LICENSE. */
+/* Knowledge pages inside the maths module: names of colours used by css/know.css, and the parts only maths has. */
+:root{--sheet:var(--page);--paper:var(--page);--first:var(--ok);--rd:18px}
+.desk.know{max-width:1000px}.know .chd{font:700 17px/1.35 var(--ui);margin:28px 0 9px}.know .chd small{font-weight:400;color:var(--soft)}.know button{color:inherit}.know .btn.pri{color:#fff}.know .klink,.know .lnk{color:var(--accent)}
+.kbar{margin:0 0 12px}.kbar .xn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}.know details{margin:14px 0}.know summary{cursor:pointer;min-height:36px;color:var(--soft)}.tw{overflow-x:auto}
+.kih{display:flex;gap:8px;align-items:center}.know .kit small{color:var(--soft)}.kans{font:400 16px/1.6 var(--ui);margin:4px 0}.kit .stmt{font-family:var(--serif)}.kadv{color:var(--bad);font:700 14px/1.4 var(--ui)}.kslip{max-width:420px}.kagain .krow>span{display:flex;gap:10px;align-items:center}
+.work{margin:8px 0;font-family:var(--ui)}.wnote{font:400 14px/1.5 var(--ui);color:var(--soft);margin:4px 0 8px}.photos{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.photos figure{margin:0;display:grid;gap:6px;justify-items:start}.photos img{height:130px;max-width:220px;object-fit:cover;border:1px solid var(--line);border-radius:8px;cursor:zoom-in}.photos label{cursor:pointer}
+.anabox{margin:8px 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--fix);border-radius:10px;font:400 15px/1.55 var(--ui);background:var(--page);overflow-wrap:anywhere}.anabox p{margin:6px 0}.anabox select{max-width:100%;min-width:0}
+#anat{width:100%;box-sizing:border-box;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--page);color:var(--ink);font:400 14px/1.4 var(--ui);padding:8px 10px}
+.home .kbox{margin:18px 0}.home .kbox .krow{font-family:var(--ui)}
+.know .msg:empty{display:none}
+/* two devices changed the same practice question */
+.xtwo{border:1px solid var(--accent);border-radius:14px;padding:15px 17px;margin:0 0 13px;font-family:var(--ui)}.xtwo table{width:100%;border-collapse:collapse;margin:10px 0}.xtwo th,.xtwo td{text-align:left;vertical-align:top;padding:7px 9px;border-top:1px solid var(--line)}.xtwo td{width:38%;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}.xtwo .btn{min-height:44px}

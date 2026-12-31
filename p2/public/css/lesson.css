@@ -1,0 +1,18 @@
+/* Copyright (c) 2026 Ericson Gu */
+/* This program is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0), see LICENSE. */
+/* The full explanation (lesson.html). The question of the book is styled by sheet.css. */
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%} body{margin:0;background:var(--color-desk);color:var(--color-ink);font:400 var(--text-md)/var(--leading-ui) var(--font-ui)} h1,h2,h3,p,figure{margin:0}
+button{font:inherit;color:inherit} :focus-visible{outline:3px solid var(--color-focus-ring);outline-offset:1px} .load{padding:var(--space-6)} .nw{white-space:nowrap}
+.lesson{max-width:900px;margin:0 auto;padding:0 var(--space-4) var(--space-7)} .lesson article{background:var(--color-paper);box-shadow:var(--shadow-paper);padding:var(--space-5) var(--space-6) var(--space-6)} .lesson h1{font-size:var(--text-2xl)}
+.ltop{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2);padding:var(--space-2) 0;padding-top:max(var(--space-2),env(safe-area-inset-top));background:var(--color-desk)}
+.lb{min-height:44px;padding:0 var(--space-4);border:1px solid var(--color-rule);border-radius:var(--radius-3);background:var(--color-paper);cursor:pointer;font-weight:600} .lb.quiet{border-color:transparent;background:none;color:var(--color-accent)}
+.seg{display:inline-flex;border:1px solid var(--color-rule);border-radius:var(--radius-3);overflow:hidden;background:var(--color-paper)} .seg button{min-height:44px;padding:0 var(--space-4);border:0;border-left:1px solid var(--color-rule);background:none;cursor:pointer} .seg button:first-child{border-left:0} .seg button[aria-pressed=true]{background:var(--color-accent);color:var(--color-on-accent);font-weight:600}
+.cap{font:600 var(--text-sm)/1.4 var(--font-ui);color:var(--color-pencil)} .lend{margin-top:var(--space-5)} .lnote{margin:0 0 var(--space-3);padding:var(--space-3) var(--space-4);border-radius:var(--radius-2);background:var(--color-half-soft);color:var(--color-half)}
+.lp{padding-top:var(--space-5)} .lp h2{display:flex;gap:var(--space-3);font-size:var(--text-xl);line-height:1.3;padding-bottom:var(--space-2);margin-bottom:var(--space-3);border-bottom:2px solid var(--color-rule)} .lp h2>span:first-child{color:var(--color-accent)} .lp h3{font-size:var(--text-lg);margin:var(--space-4) 0 var(--space-2)}
+.lp.own h2{border-color:var(--color-bad)} .lp.own h2>span:first-child{color:var(--color-bad)}
+.lp>p,.lp li,.step>p{font-size:18px;line-height:1.75;max-width:var(--measure)} .lp p+p{margin-top:var(--space-2)} .lp ul,.lp ol{margin:var(--space-2) 0 var(--space-3);padding-left:1.5em} .lp li+li{margin-top:var(--space-2)}
+.lm{overflow-x:auto;overflow-y:hidden;padding:var(--space-2) 0;font-size:1.08em} .lm .katex-display{margin:0}
+.lq{padding:var(--space-3) var(--space-4);background:var(--color-tint);border-radius:var(--radius-2);margin-bottom:var(--space-3)} .lq .cap{margin-bottom:var(--space-1)} .lq .kx-q p:last-child{margin-bottom:0}
+.aux{display:grid;justify-items:center;gap:var(--space-1);margin:var(--space-3) 0} .aux img{width:min(420px,100%);height:auto;max-height:420px} .aux figcaption{font-size:var(--text-sm);color:var(--color-pencil);text-align:center}
+@media (max-width:600px){.lesson article{padding:var(--space-4)}}
+@media print{@page{margin:16mm} body{background:none;font-size:12pt} .ltop,.lnote{display:none!important} .lesson,.lesson article{max-width:none;padding:0;box-shadow:none;background:none} .lp>p,.lp li,.step>p{font-size:11.5pt;line-height:1.55} .lp h2,.lp h3{break-after:avoid} .lm,.aux,.lq,li{break-inside:avoid} *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

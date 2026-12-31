@@ -1,0 +1,155 @@
+{
+ "subjects": [
+  {
+   "id": "en",
+   "en": "English",
+   "zh": "英语",
+   "groups": [
+    {
+     "id": "cambridge",
+     "en": "Cambridge English",
+     "zh": "剑桥英语",
+     "exams": [
+      {
+       "id": "ket",
+       "en": "A2 Key",
+       "zh": "A2 Key",
+       "short": "KET"
+      },
+      {
+       "id": "pet",
+       "en": "B1 Preliminary",
+       "zh": "B1 Preliminary",
+       "short": "PET"
+      },
+      {
+       "id": "fce",
+       "en": "B2 First",
+       "zh": "B2 First",
+       "short": "FCE"
+      },
+      {
+       "id": "cae",
+       "en": "C1 Advanced",
+       "zh": "C1 Advanced",
+       "short": "CAE"
+      },
+      {
+       "id": "cpe",
+       "en": "C2 Proficiency",
+       "zh": "C2 Proficiency",
+       "short": "CPE"
+      }
+     ]
+    }
+   ],
+   "kinds": [
+    {
+     "id": "review",
+     "en": "Wrong-answer review",
+     "zh": "错题重练"
+    },
+    {
+     "id": "full",
+     "en": "Full practice tests",
+     "zh": "整套模考"
+    },
+    {
+     "id": "reading",
+     "en": "Reading",
+     "zh": "阅读"
+    },
+    {
+     "id": "uoe",
+     "en": "Use of English",
+     "zh": "语用"
+    },
+    {
+     "id": "listening",
+     "en": "Listening",
+     "zh": "听力"
+    },
+    {
+     "id": "writing",
+     "en": "Writing",
+     "zh": "写作"
+    },
+    {
+     "id": "speaking",
+     "en": "Speaking",
+     "zh": "口语"
+    }
+   ]
+  },
+  {
+   "id": "fr",
+   "en": "French",
+   "zh": "法语",
+   "groups": [
+    {
+     "id": "delf",
+     "en": "DELF",
+     "zh": "DELF 法语文凭",
+     "exams": [
+      {
+       "id": "delf-b1",
+       "en": "DELF B1",
+       "zh": "DELF B1",
+       "short": "B1"
+      },
+      {
+       "id": "delf-b2",
+       "en": "DELF B2",
+       "zh": "DELF B2",
+       "short": "B2"
+      }
+     ]
+    }
+   ],
+   "kinds": [
+    {
+     "id": "course",
+     "en": "Course exercises",
+     "zh": "课程练习"
+    }
+   ]
+  },
+  {
+   "id": "math",
+   "en": "Maths",
+   "zh": "数学",
+   "groups": [
+    {
+     "id": "textbooks",
+     "en": "Textbooks",
+     "zh": "教材",
+     "exams": [
+      {
+       "id": "math-books",
+       "en": "Maths books",
+       "zh": "数学书"
+      }
+     ]
+    }
+   ],
+   "kinds": [
+    {
+     "id": "textbook",
+     "en": "Textbooks",
+     "zh": "教材"
+    },
+    {
+     "id": "past",
+     "en": "Past papers",
+     "zh": "真题"
+    },
+    {
+     "id": "practice",
+     "en": "Practice tests",
+     "zh": "模考"
+    }
+   ]
+  }
+ ],
+ "mathbooks": {}
+}

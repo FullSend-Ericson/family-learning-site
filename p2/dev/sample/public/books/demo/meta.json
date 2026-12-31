@@ -1,0 +1,14 @@
+{
+ "id": "demo",
+ "title": "Livre d’essai",
+ "order": 1,
+ "exam": "delf-b1",
+ "level": "A1",
+ "tests": [
+  1
+ ],
+ "subject": "fr",
+ "kind": "course",
+ "format": "ex1",
+ "course": true
+}

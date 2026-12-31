@@ -1,0 +1,164 @@
+/* Copyright (c) 2026 Ericson Gu */
+/* This program is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0), see LICENSE. */
+/* One look and one frame for all child pages (home, maths, French and English): the top bar with the menu, the home page in two columns, the exercise page with the question
+   beside the answer, the French lesson and exercise. Colours, sizes and type come from tokens.css only (design-system.md). Loaded last.
+   html.kid = home and maths, html.kfr = the pages of index.html when a child is signed in (the parent's old desk there keeps its look). */
+
+/* ---------- the French and English pages take the colours and type of the exercise book ---------- */
+html.kfr{--paper:var(--color-desk);--sheet:var(--color-paper);--ink:var(--color-ink);--soft:var(--color-pencil);--faint:var(--color-faint);--line:var(--color-rule);--tint:var(--color-tint);--accent:var(--color-accent);--accent-soft:var(--color-accent-soft);
+ --pencil:var(--color-accent);--pencil-on:var(--color-on-accent);--first:var(--color-ok);--first-soft:var(--color-ok-soft);--fix:var(--ink-fix);--bad:var(--color-bad);--bad-soft:var(--color-bad-soft);--key:var(--color-half);--ui:var(--font-ui);color-scheme:only light}
+html.kfr .btn,html.kfr .tool,html.kfr .bookbtn,html.kfr .xrow,html.kfr .panel,html.kfr .xv,html.kfr select.booksel{border-radius:var(--radius-3)}
+html.kfr .btn,html.kfr .tool,html.kfr .chip,html.kfr .xv,html.kfr .cns,html.kfr .cnl button,html.kfr .xmini,html.kfr .xpick>button,html.kfr .seg button,html.kfr .bookbtn,html.kfr .cnh input,html.kfr .xbank.words button,html.kfr .xles summary,html.kfr select.booksel{min-height:var(--size-tap)}
+html.kfr .exw .ingap input,html.kfr .xgap input,html.kfr .xtable input{min-height:var(--size-tap)}
+html.kfr .xmini,html.kfr .xpick>button{min-width:var(--size-tap)}
+html.kfr .btn{font-weight:600}
+html.kfr .btn.pri{min-height:var(--size-answer);font-size:var(--text-md);background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
+/* two languages: French first and clear, English below it, smaller and lighter; never the same weight side by side */
+html.kfr .bi,html.kid .bi{line-height:1.2;gap:1px}
+html.kfr .bi .cn{font-size:var(--text-sm);font-weight:400}
+html.kfr .bi .cn,html.kid .bi .cn{color:var(--color-pencil)}
+html.kfr .btn.pri .cn,html.kid .k-btn.main .cn,html.kfr .chip[aria-pressed=true] .cn{color:inherit}
+html.kfr .btn .bi .en{font-size:var(--text-md)}
+
+/* ---------- the top bar: Home, book ......... subject, name ---------- */
+html.kfr #bar,html.kid #bar,.k-home .k-top{flex-wrap:nowrap;gap:var(--space-2);padding-top:var(--space-2);padding-bottom:var(--space-2);min-height:calc(var(--size-tap) + var(--space-4))}
+html.kfr #bar:has(.seg){flex-wrap:wrap}
+html.kfr #bar:has(.seg) .kmenu{margin-left:auto}
+html.kid #bar .brand{display:none}
+html.kid #bar .home{order:-2;border-color:transparent;font-weight:600;color:var(--color-ink)} html.kid #bar #navbtn{order:-1}
+html.kfr #bar .homelink{font-weight:600!important;padding:0 var(--space-2)!important}
+html.kfr #bar .homelink .cn{display:none}
+html.kfr #bar .bookbtn{flex:0 1 auto;min-width:0}
+.kmenu{position:relative;flex:none}
+.kmenu>button{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--size-tap);padding:0 var(--space-3);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);background:var(--color-paper);color:var(--color-ink);font:600 var(--text-md)/1.2 var(--font-ui);cursor:pointer}
+.kmenu-p{position:absolute;right:0;top:calc(100% + var(--space-2));z-index:30;width:min(300px,calc(100vw - 24px));display:grid;gap:var(--space-3);padding:var(--space-4);background:var(--color-paper);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);box-shadow:var(--shadow-pop)}
+.kmenu-p[hidden]{display:none}
+.kmenu-r{display:flex;align-items:center;gap:var(--space-2)} .kmenu-r>span:first-child{flex:1}
+.kmenu-l{margin-bottom:calc(-1*var(--space-2))}
+.kmenu-p select,.kmenu-p>button{width:100%;max-width:none;min-height:var(--size-tap)}
+.kmenu-p>button{border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);background:var(--color-paper);display:inline-flex;align-items:center;justify-content:center}
+html.kid #bar,html.kfr #bar{overflow:visible!important;position:relative;z-index:12}
+.k-home .k-top{position:relative;z-index:12}
+
+/* ---------- home ---------- */
+.k-col.k-dash{max-width:1120px;margin:0 auto;display:grid;gap:var(--space-5)}
+.k-dash>*{min-width:0}
+.k-work,.k-goes,.k-side{display:grid;gap:var(--space-4);align-content:start}
+.k-side{align-self:start}
+.k-shelf section{margin-top:var(--space-2)}
+.k-go{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-4)} .k-go>div:first-child{display:grid;gap:var(--space-2);min-width:0}
+.k-hw{border-left:4px solid var(--color-accent)} .k-hw.fr{border-left-color:var(--ink-fix)} .k-hw.en{border-left-color:var(--color-half)}
+.k-home .k-hw,.k-home .k-go{padding:var(--space-4) var(--space-5)}
+.k-hw .k-h3{font-size:var(--text-lg)} .k-hw .k-btn,.k-go .k-btn{min-width:124px}
+.k-goal b{font-size:var(--text-xl)}
+.k-books{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+.k-book img,.k-book .k-ico{width:52px;height:70px}
+@media (min-width:1000px){.k-dash.two{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr)}.k-dash.two .k-shelf{grid-column:1/-1}}
+
+/* ---------- maths: contents ---------- */
+body.kh-page #nav,body.kh-page #navbtn{display:none}
+.k-toc-h{gap:var(--space-2)}
+#nav .chip{flex:none}
+html.kid .page .mk-keys button,html.kid .page .ans button{min-height:var(--size-tap);min-width:var(--size-tap)}
+
+/* ---------- maths: the exercise page ---------- */
+.kx-strip{display:flex;gap:var(--space-2);overflow-x:auto;scrollbar-width:none;flex:0 1 auto;min-width:0;padding:4px 18px 4px 4px;margin:-4px 0;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 16px),transparent)}
+.kx-strip::-webkit-scrollbar{display:none}
+.kx-n{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:var(--size-tap);min-height:var(--size-tap);padding:0 var(--space-2);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);background:var(--color-paper);color:var(--color-ink);font:600 var(--text-md)/1 var(--font-num);font-variant-numeric:tabular-nums;cursor:pointer}
+.kx-top>.k-btn,.kx-top>.kx-list{flex:none}
+.kx-n .s{font-size:var(--text-sm)}
+.kx-n.c{background:var(--color-ok-soft)}.kx-n.c .s{color:var(--color-ok)}.kx-n.h{background:var(--color-half-soft)}.kx-n.h .s{color:var(--color-half)}.kx-n.w{background:var(--color-bad-soft)}.kx-n.w .s{color:var(--color-bad)}
+.kx-n[aria-current="true"]{border-color:var(--color-accent);box-shadow:0 0 0 2px var(--color-accent)}
+.kx-top .pt[aria-pressed="true"]{border-color:var(--color-accent);background:var(--color-accent-soft);color:var(--color-accent)}
+.kq-pair,.kq-l,.kq-a{display:grid;gap:var(--space-3);min-width:0;align-content:start} .kq-a:empty{display:none}
+.kq q-orig .og-row button{border-color:transparent;background:none;padding:0 var(--space-2)} .kq q-orig{margin:0 0 0 calc(-1*var(--space-2))}
+@media (min-width:1000px){
+ .kx-body{max-width:1160px}
+ .kx-body .kq.two>.kq-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-6);align-items:start}
+ .kx-body .kq.two.kx>.kq-pair>.kq-l{position:sticky;top:calc(var(--size-tap) + var(--space-6))}
+ .kx-body .kq.two>.kq-pair>.kq-a{border-left:var(--line-1) solid var(--color-rule);padding-left:var(--space-5)}
+ /* the board keeps the size it had: wider would also be higher, and less of it on the screen of the iPad */
+ .kq .kx-work{max-width:732px}
+ .kx-body>.k-sum{max-width:780px;width:100%;margin:0 auto}
+}
+@media (max-width:760px){.kx-top .pt{display:none}.kx-top .k-bar{display:none}.kx-strip{flex:1}}
+
+/* ---------- French: the lesson ---------- */
+@media (min-width:621px){html.kfr #cP{padding:var(--space-4)} html.kfr #cJ{top:calc(-1*var(--space-4))} html.kfr #cP .col{background:var(--color-paper);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);box-shadow:var(--shadow-paper);padding:var(--space-5) var(--space-6);max-width:980px;margin:0 auto}}
+html.kfr #cH .h2{display:inline-block;margin:0 0 var(--space-3);border-bottom:var(--line-answer) solid var(--color-pen);padding-bottom:2px;font-size:var(--text-xl)}
+html.kfr .cfoot,html.kfr #cJ{background:var(--color-paper)}
+html.kfr .xri small .bi{flex-direction:row;gap:var(--space-1)} html.kfr .xri small .bi .cn::before{content:"· "} html.kfr .xri small .bi .cn{font-size:13px}
+#cJ{top:0} #cJ:empty{display:none}
+#cJ{position:sticky;z-index:4;display:flex;gap:var(--space-4);overflow-x:auto;scrollbar-width:none;margin:0 0 var(--space-4);border-bottom:var(--line-1) solid var(--color-rule)}
+html.kfr #cP{scroll-padding-top:72px}
+#cJ button{flex:none;display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--size-tap);padding:var(--space-1) 2px;color:var(--color-accent);font-weight:600} #cJ em{font-style:normal;font-weight:400;color:var(--color-pencil);font-variant-numeric:tabular-nums}
+.chtml>li{margin:0 0 .3em 1.4em} .chtml{overflow-wrap:break-word}
+html.kfr .cvid{border-radius:var(--radius-3)}
+html.kfr .cns.cur{color:var(--color-accent)} html.kfr .cnl button,html.kfr .cns{border-radius:var(--radius-3)}
+
+/* ---------- French: the exercise ---------- */
+html.kfr .exw #exR{padding-bottom:0}
+html.kfr .xhead{gap:var(--space-1) var(--space-3);color:var(--color-pencil)} html.kfr .xhead .num{color:var(--color-ink)}
+html.kfr .xhead .tg.st{background:none;padding:0;font-weight:400;font-size:var(--text-sm);color:var(--color-pencil)} html.kfr .xhead .tg .bi{flex-direction:row;gap:var(--space-1)} html.kfr .xhead .tg .bi .cn::before{content:"· "}
+html.kfr .xhead .xtag{border-radius:var(--radius-2);font-size:13px}
+html.kfr .xhead q-orig{margin:0 0 0 auto} html.kfr .xhead q-orig:empty{min-height:0} html.kfr .xhead .og-row button{border-color:transparent;background:none}
+html.kfr .xinst{color:var(--color-ink)}
+html.kfr .xitems{background-color:var(--color-paper);background-image:linear-gradient(var(--color-grid) 1px,transparent 1px),linear-gradient(90deg,var(--color-grid) 1px,transparent 1px);background-size:var(--grid-step) var(--grid-step);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);box-shadow:var(--shadow-paper);padding:var(--space-5)}
+html.kfr .xitems:empty{display:none} html.kfr .xitem:last-child{margin-bottom:0}
+html.kfr .xitems.t-match-image{background:none;border:0;box-shadow:none;padding:0}
+/* what to do next is always in sight: previous, "I don't know", the state of the set, check, next */
+.xdock{position:sticky;bottom:var(--exk,0px);z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);margin-top:var(--space-4)!important;padding:var(--space-3) var(--space-4) max(var(--space-3),env(safe-area-inset-bottom));background:var(--color-paper);border:var(--line-1) solid var(--color-rule);border-bottom:0;border-radius:var(--radius-3) var(--radius-3) 0 0;box-shadow:0 -10px 24px -18px rgba(28,42,68,.45)}
+.xdock #xset,.xdock .xset,.xdock .foot{display:contents}
+.xdock .acts,.xdock .xacts{margin:0!important;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.xdock .xset p,.xdock .inst{margin:0;max-width:44ch}
+.xdock .xdk{order:-4;flex:1 1 60%} .xdock .xset-h{order:-3;flex:none} .xdock::before{content:"";order:-2;flex-basis:100%;height:0;margin-top:calc(-1*var(--space-2))} .xdock .foot>.btn:first-child{order:-1} .xdock .xset-l{order:0;flex:1 1 180px;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:var(--space-1)} .xdock .acts:not(.xdk){order:1;margin-left:auto!important} .xdock .foot>.btn:last-child{order:2}
+.xdock .xset-l>*{flex:none} .xdock .xset-l .btn{min-width:var(--size-tap);padding:0 var(--space-2)}
+.xdock>.acts{margin-left:auto!important}
+/* the keys with accents do not lie on the bar */
+html.kfr #exK button{min-width:var(--size-tap);height:var(--size-tap);border-radius:var(--radius-3)}
+.exk-kb .xdock{position:static}
+/* the bar is part of the page there: room below it, or the keys with accents lie on Check and nothing can be scrolled away */
+html.kfr .exk-kb .exw #exR{padding-bottom:calc(var(--exk,0px) + var(--space-4))}
+@media (max-width:620px){html.kfr .exw #exR{padding-bottom:calc(var(--exk,0px) + var(--space-4))}}
+@media (max-width:620px){.xdock{position:static} html.kfr .xitems{padding:var(--space-3)} html.kfr .xitem{gap:var(--space-1)} html.kfr .xitem>.num{min-width:1.1em}}
+/* a phone: the top bar is one row. The cover stands for "Books" (the words are in the label of the button), the protractor is its picture; only the title and the name of the child give way, with … */
+@media (max-width:620px){html.kfr #bar,html.kid #bar,html.kid[data-ui=both] #bar{flex-wrap:nowrap;gap:var(--space-1);padding-left:var(--space-2);padding-right:var(--space-2);overflow:visible} html.kfr #bar:has(.seg),:is(html.kfr,html.kid,html.kid[data-ui=both]) #bar:has(.k-lang-msg,.tool.late){flex-wrap:wrap}
+ #bar .kmenu{margin-left:auto;min-width:0} .kmenu>button{max-width:9em} .kmenu>button>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} html.kfr #bar .bookbtn .bbt{max-width:9em;overflow:hidden;text-overflow:ellipsis} html.kfr #cJ{top:0} html.kfr #bar .grow{flex:1 1 0}
+ :is(html.kfr,html.kid) #bar .bookbtn:has(img) :is(.bbt,.bbc),html.kid #bar .tool .pw{display:none} html.kid .k-toc-h .k-h1{flex:1 0 100%}}
+@media print{.xdock,.kmenu,#cJ,.kx-strip{display:none}}
+
+/* ---------- stars, points, review (js/kid-progress.js) ---------- */
+.k-stars{flex:none;color:var(--color-half);font:600 var(--text-md)/1 var(--font-num);letter-spacing:1px;white-space:nowrap} .k-stars i{font-style:normal;color:var(--color-pencil)}
+html.kfr #cH{display:flex;flex-wrap:wrap;align-items:first baseline;gap:0 var(--space-3)} html.kfr .cnl .k-stars{display:block;font-size:var(--text-sm);margin-top:2px}
+.k-starline{gap:var(--space-3)} .k-starline .k-stars{font-size:var(--text-xl)}
+.k-map{margin-top:var(--space-6)} .k-map-g{margin-top:var(--space-4)}
+.k-map h4{display:flex;align-items:center;gap:var(--space-2);margin:0 0 var(--space-2);font:600 var(--text-md)/1.3 var(--font-ui)}
+.k-map-c{flex:none;width:16px;height:16px;border-radius:var(--radius-2);border:var(--line-1) solid var(--color-rule)}
+.k-map-l{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.k-map-p{min-height:var(--size-tap);padding:var(--space-1) var(--space-3);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);color:var(--color-ink);font:500 var(--text-sm)/1.3 var(--font-ui);text-align:left;cursor:pointer}
+.k-map .weak{background:var(--color-half-soft);border-color:var(--color-half)} .k-map .fair{background:var(--color-accent-soft);border-color:var(--color-accent)} .k-map .good{background:var(--color-ok-soft);border-color:var(--color-ok)} .k-map .secure{background:var(--color-ok);border-color:var(--color-ok);color:var(--color-on-accent)}
+.kwhy{margin:var(--space-1) 0;font-weight:600}
+.k-side .k-item{flex-wrap:wrap} .k-side .k-item>.k-grow{flex:1 1 100%} .k-side .k-item>.k-btn{flex:1 1 auto;white-space:normal}
+.k-rev .k-list{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.k-subrow{align-items:center;min-height:var(--size-tap)}
+
+/* ---------- French: a video goes on, the first mistake, what is missing ---------- */
+.k-resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2);margin:var(--space-2) 0 var(--space-4);padding:var(--space-2) var(--space-3);background:var(--color-tint);border-radius:var(--radius-3)}
+html.kfr .xhere{outline:2px solid var(--color-accent);outline-offset:6px;border-radius:var(--radius-2)}
+.xdock .xset>.inst{order:-4;flex:1 1 100%;max-width:none}
+html.kfr .xlearn{align-items:center;margin:0 0 var(--space-3)}
+html.kfr .xdock .btn[aria-disabled=true],html.kfr .xset .btn[aria-disabled=true]{background:var(--color-paper);color:var(--color-accent)} html.kfr .btn[aria-disabled=true] .cn{color:var(--color-pencil)!important}
+html.kfr .xdock .xset-n,html.kfr .xset .xset-n{order:-5;flex:1 1 100%;max-width:none;margin:0;font-weight:600}
+
+/* ---------- the library: search, one filter, rows for many books ---------- */
+html.kfr .lhead{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4)} html.kfr .lhead .h2{flex:1 1 auto;margin:0}
+html.kfr #libQ{flex:1 1 280px;max-width:460px;min-height:var(--size-tap);padding:0 var(--space-3);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);background:var(--color-paper);color:var(--color-ink);font:400 var(--text-md)/1.3 var(--font-ui)}
+html.kfr .lib .lcount{margin-left:var(--space-2);padding:0;border:0;background:none;font-style:normal;font-weight:400;color:inherit}
+.lfilt{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-4) 0}
+.brows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:var(--space-2)}
+.brow{position:relative;display:flex;align-items:center;gap:var(--space-3);min-height:var(--size-answer);padding:var(--space-2) var(--space-3);overflow:hidden;border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);background:var(--color-paper);color:var(--color-ink);text-align:left;font:400 var(--text-md)/1.3 var(--font-ui);cursor:pointer}
+.brow[aria-current=true]{border-color:var(--color-accent);box-shadow:inset 0 0 0 1px var(--color-accent)}
+.brow img{flex:none;width:32px;height:44px;object-fit:cover;border-radius:var(--radius-1)} .brt{min-width:0;display:grid;gap:2px} .brt b{font-weight:600;overflow-wrap:anywhere} .brt small{font-size:var(--text-sm);color:var(--color-pencil)} .brt small .bi{flex-direction:row;gap:var(--space-2)}
+.lbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--color-empty)} .lbar i{display:block;height:100%;background:var(--color-accent)}
+.lex{border-top:var(--line-1) solid var(--color-rule)} .lex:last-child{border-bottom:var(--line-1) solid var(--color-rule)} .lex[open]{padding-bottom:var(--space-3)}
+.lex summary{min-height:var(--size-tap);display:flex;align-items:center;gap:var(--space-2);cursor:pointer;font-weight:600;list-style:none} .lex summary::-webkit-details-marker{display:none} .lex summary::before{content:"▸";color:var(--color-pencil)} .lex[open] summary::before{content:"▾"}

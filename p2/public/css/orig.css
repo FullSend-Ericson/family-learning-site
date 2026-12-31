@@ -1,0 +1,15 @@
+/* Copyright (c) 2026 Ericson Gu */
+/* This program is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0), see LICENSE. */
+/* "Original page" and "Report" beside a question, and the picture in a window of its own (js/orig.js). */
+q-orig{display:block;margin:var(--space-2) 0} q-orig:empty{min-height:var(--size-tap)}
+.og-row{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.og-row button,.og-say button,.og-bar button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);min-height:var(--size-tap);min-width:var(--size-tap);padding:2px var(--space-3);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);background:var(--color-paper);color:var(--color-accent);font:inherit;font-size:var(--text-sm);line-height:1.2;cursor:pointer}
+.og-row button:focus-visible,.og-say :focus-visible,.og-bar button:focus-visible{outline:3px solid var(--color-focus-ring);outline-offset:2px}
+.og-row .bi{display:inline-flex;flex-direction:column;align-items:center;line-height:1.2} .og-row .said{color:var(--color-ok)}
+.og-note{margin-top:var(--space-2);font-size:var(--text-sm)} .og-note p{margin:0 0 var(--space-1)} .og-note [role=alert]{font-weight:600}
+.og-say{display:flex;gap:var(--space-2);max-width:560px} .og-say input{flex:1;min-width:0;min-height:var(--size-tap);padding:0 var(--space-3);border:var(--line-1) solid var(--color-rule);border-radius:var(--radius-3);background:var(--color-paper);color:var(--color-ink);font:inherit;font-size:var(--text-md)}
+.og-view{box-sizing:border-box;width:min(1100px,100vw - 24px);max-width:none;height:calc(100dvh - 24px);max-height:none;margin:auto;padding:0;border:0;border-radius:var(--radius-3);background:var(--color-paper);color:var(--color-ink);overflow:hidden}
+.og-view[open]{display:flex;flex-direction:column} .og-view::backdrop{background:var(--color-ink);opacity:.5}
+.og-bar{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);border-bottom:var(--line-1) solid var(--color-rule)} .og-bar b{flex:1;font-size:var(--text-md)} .og-bar button{font-size:var(--text-lg)}
+.og-pics{--og-z:1;flex:1;overflow:auto;padding:var(--space-3);touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch} .og-pics img{display:block;width:calc(100%*var(--og-z));max-width:none;height:auto;margin-bottom:var(--space-3)}
+@media print{q-orig{display:none}}

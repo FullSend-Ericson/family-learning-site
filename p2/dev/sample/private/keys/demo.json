@@ -1,0 +1,122 @@
+{
+ "1": {
+  "key": {
+   "demo-p1-1": [
+    [
+     "suis"
+    ],
+    [
+     "sommes"
+    ],
+    [
+     "sont"
+    ]
+   ],
+   "demo-p1-2": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ]
+   ],
+   "demo-p1-3": [
+    [
+     "Elle n’aime pas le café"
+    ]
+   ]
+  },
+  "tr": [],
+  "info": {
+   "demo-p1-1": {
+    "items": {
+     "1": {
+      "mark": "auto"
+     },
+     "2": {
+      "mark": "auto"
+     },
+     "3": {
+      "mark": "auto"
+     }
+    }
+   },
+   "demo-p1-2": {
+    "items": {
+     "1": {
+      "mark": "auto"
+     },
+     "2": {
+      "mark": "auto"
+     }
+    }
+   },
+   "demo-p1-3": {
+    "items": {
+     "1": {
+      "mark": "auto"
+     }
+    }
+   }
+  },
+  "spec": {
+   "demo-p1-1": {
+    "items": [
+     {
+      "n": "1",
+      "slots": [
+       1
+      ],
+      "mark": "auto"
+     },
+     {
+      "n": "2",
+      "slots": [
+       2
+      ],
+      "mark": "auto"
+     },
+     {
+      "n": "3",
+      "slots": [
+       3
+      ],
+      "mark": "auto"
+     }
+    ]
+   },
+   "demo-p1-2": {
+    "items": [
+     {
+      "n": "1",
+      "slots": [
+       1
+      ],
+      "mark": "auto",
+      "opts": "AB"
+     },
+     {
+      "n": "2",
+      "slots": [
+       2
+      ],
+      "mark": "auto",
+      "opts": "AB"
+     }
+    ]
+   },
+   "demo-p1-3": {
+    "items": [
+     {
+      "n": "1",
+      "slots": [
+       1
+      ],
+      "mark": "auto"
+     }
+    ]
+   }
+  },
+  "locked": {}
+ }
+}
