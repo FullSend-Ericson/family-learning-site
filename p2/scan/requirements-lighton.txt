@@ -1,0 +1,4 @@
+# LightOnOCR has an environment of its own, so that it changes nothing for Surya
+mlx-vlm==0.8.6
+huggingface_hub==2.8.0
+pillow==13.0.0

@@ -40,6 +40,8 @@ Formulas and PDF files need KaTeX, pdf.js and jsPDF, which are not included. If 
 | `MEDIA_DIR` | folder with course videos, read only | no videos |
 | `HOME_TZ` | time zone for days and hours, for example `Europe/Paris`; set it in Docker | clock of the computer |
 
+Your own books go into `content/public` and `content/private` in the main folder; the starter adds them. From a scanned book to questions, with three engines that check each other: [docs/SCAN.md](docs/SCAN.md).
+
 ## 3. Change the code
 
 | What | Folder |
@@ -47,10 +49,11 @@ Formulas and PDF files need KaTeX, pdf.js and jsPDF, which are not included. If 
 | Server: sign-in, marking, statistics, records | `p2/server-go` |
 | Pages for children and parents | `p2/public` |
 | Starter and sample book (an example of the book format) | `p2/dev` |
+| Reading scanned books, comparing, checking, making questions | `p2/scan`, guide: [docs/SCAN.md](docs/SCAN.md) |
 
 Stop the site and start it again after a change. Check the server with `go vet .` and `go test .` in `p2/server-go`.
 
-Comments mention `docs/…`, `pipeline/…` and numbers such as `D-065`: internal files and decisions of the original project, not published. The tools for scanning and importing books and for marking with AI are not included either.
+Comments mention `docs/…`, `pipeline/…` and numbers such as `D-065`: internal files and decisions of the original project, not published. The Mac program for marking with AI is not included either.
 
 ## 4. Help
 

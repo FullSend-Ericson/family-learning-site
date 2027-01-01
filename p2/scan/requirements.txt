@@ -1,0 +1,6 @@
+# installed by install.sh into an environment of its own; the licences: docs/SCAN.md, section 9
+pymupdf==2.2
+pillow==13.0.0
+surya-ocr==0.24.1
+pyobjc-framework-Vision==13.1; sys_platform == "darwin"
+mlx-whisper==0.4.3; sys_platform == "darwin" and platform_machine == "arm64"

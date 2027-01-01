@@ -58,6 +58,9 @@ func main() {
 	check(c.Run())
 	check(os.CopyFS(filepath.Join(site, "public"), os.DirFS(filepath.Join(root, "p2", "public"))))
 	check(os.CopyFS(site, os.DirFS(filepath.Join(root, "p2", "dev", "sample"))))
+	if own := filepath.Join(root, "content"); exists(own) { // your own books: content/public, content/private (docs/SCAN.md)
+		check(os.CopyFS(site, os.DirFS(own)))
+	}
 	if lib := filepath.Join(root, "public", "lib"); exists(lib) {
 		check(os.CopyFS(filepath.Join(site, "public", "lib"), os.DirFS(lib)))
 	} else {

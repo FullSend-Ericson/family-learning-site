@@ -40,6 +40,8 @@ Les formules et les PDF ont besoin de KaTeX, pdf.js et jsPDF, qui ne sont pas fo
 | `MEDIA_DIR` | dossier des vidéos de cours, en lecture seule | pas de vidéos |
 | `HOME_TZ` | fuseau horaire pour les jours et les heures, par exemple `Europe/Paris` ; à définir avec Docker | horloge de l’ordinateur |
 
+Vos propres livres vont dans `content/public` et `content/private`, dans le dossier principal ; le programme de lancement les ajoute. D’un livre numérisé aux questions, avec trois moteurs qui se contrôlent : [docs/SCAN.fr.md](docs/SCAN.fr.md).
+
 ## 3. Modifier le code
 
 | Quoi | Dossier |
@@ -47,10 +49,11 @@ Les formules et les PDF ont besoin de KaTeX, pdf.js et jsPDF, qui ne sont pas fo
 | Serveur : connexion, correction, statistiques, données | `p2/server-go` |
 | Pages des enfants et des parents | `p2/public` |
 | Programme de lancement et livre d’essai (exemple du format des livres) | `p2/dev` |
+| Lire des livres numérisés, comparer, vérifier, créer les questions | `p2/scan`, guide : [docs/SCAN.fr.md](docs/SCAN.fr.md) |
 
 Après une modification, arrêtez le site et relancez-le. Pour vérifier le serveur : `go vet .` et `go test .` dans `p2/server-go`.
 
-Les commentaires citent `docs/…`, `pipeline/…` et des numéros comme `D-065` : ce sont des fichiers et des décisions internes du projet d’origine, non publiés. Les outils de numérisation, d’importation de livres et de correction par IA ne sont pas fournis non plus.
+Les commentaires citent `docs/…`, `pipeline/…` et des numéros comme `D-065` : ce sont des fichiers et des décisions internes du projet d’origine, non publiés. Le programme Mac de correction par IA n’est pas fourni non plus.
 
 ## 4. Aide
 

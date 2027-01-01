@@ -40,6 +40,8 @@
 | `MEDIA_DIR` | 课程视频文件夹，只读 | 没有视频 |
 | `HOME_TZ` | 按哪个时区算日期和钟点，例如 `Europe/Paris`；用 Docker 时要设 | 这台电脑的时钟 |
 
+自己的书放在最外层的 `content/public` 和 `content/private`，启动程序会加进去。怎样把扫描书变成题目（三个引擎互相核对）：[docs/SCAN.zh.md](docs/SCAN.zh.md)。
+
 ## 3. 修改代码
 
 | 想改 | 文件夹 |
@@ -47,10 +49,11 @@
 | 服务器：登录、判分、统计、记录 | `p2/server-go` |
 | 孩子端、家长端网页 | `p2/public` |
 | 启动程序和示例书（书的格式照它写） | `p2/dev` |
+| 识别扫描书、比对、核对、生成题目 | `p2/scan`，说明见 [docs/SCAN.zh.md](docs/SCAN.zh.md) |
 
 改完停掉网站再启动。检查服务器：在 `p2/server-go` 运行 `go vet .` 和 `go test .`。
 
-注释里的 `docs/…`、`pipeline/…` 和 `D-065` 这类编号，是原项目的内部文件和决定，没有公开。扫描识别、导入书籍和 AI 批改的程序也不在这里。
+注释里的 `docs/…`、`pipeline/…` 和 `D-065` 这类编号，是原项目的内部文件和决定，没有公开。Mac 上做 AI 批改的程序也不在这里。
 
 ## 4. 帮助
 
