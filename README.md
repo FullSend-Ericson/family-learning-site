@@ -2,6 +2,12 @@
 
 **English** · [中文](README.zh.md) · [Français](README.fr.md)
 
+| Guides | English | 中文 | Français |
+|---|---|---|---|
+| Install, run, change | this page | [安装和运行](README.zh.md) | [Installation](README.fr.md) |
+| What it can do | [Features](docs/FEATURES.md) | [功能介绍](docs/FEATURES.zh.md) | [Fonctions](docs/FEATURES.fr.md) |
+| From a scanned book to questions (OCR) | [Scanning](docs/SCAN.md) | [扫描识别](docs/SCAN.zh.md) | [Numérisation](docs/SCAN.fr.md) |
+
 A self-hosted learning site for a home network: children do exercises, parents mark them and follow progress. One Go program (standard library only), plain HTML, CSS and JavaScript without a build step, no database. What it can do: [docs/FEATURES.md](docs/FEATURES.md).
 
 > **Framework only.** No textbooks, exam papers, courses or answers are included. The sample book has 3 exercises written for this project. Bring your own lawful content.

@@ -1,6 +1,6 @@
 # Fonctions
 
-[English](FEATURES.md) · [中文](FEATURES.zh.md) · **Français**
+[← Page principale](../README.fr.md) · [English](FEATURES.md) · [中文](FEATURES.zh.md) · **Français**
 
 Ce que le programme sait faire. Les matières, les livres et les réponses viennent de vos propres contenus ; le dépôt ne contient qu’un petit exemple.
 

@@ -2,6 +2,8 @@
 
 [English](README.md) · [中文](README.zh.md) · **Français**
 
+**Guides** : [Fonctions](docs/FEATURES.fr.md) · [Numérisation : d’un livre aux questions](docs/SCAN.fr.md)
+
 Un site d’apprentissage à héberger chez soi, sur le réseau de la maison : les enfants font des exercices, les parents corrigent et suivent les progrès. Un seul programme Go (bibliothèque standard uniquement), des pages HTML, CSS et JavaScript sans étape de compilation, pas de base de données. Fonctions : [docs/FEATURES.fr.md](docs/FEATURES.fr.md).
 
 > **Cadre de l’application uniquement.** Aucun manuel, sujet d’examen, cours ni corrigé n’est fourni. Le livre d’essai contient 3 exercices écrits pour ce projet. Utilisez vos propres contenus, obtenus légalement.

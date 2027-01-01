@@ -1,6 +1,6 @@
 # 从扫描书到网站题目：识别、比对、核对
 
-[English](SCAN.md) · **中文** · [Français](SCAN.fr.md)
+[← 返回首页](../README.zh.md) · [English](SCAN.md) · **中文** · [Français](SCAN.fr.md)
 
 这是原项目实际在用的流程，整理成不依赖任何具体教材的版本。程序在 `p2/scan/`。**请只处理你有权使用的书。** 书页、识别结果和答案都放在 `run/scan/` 和 `content/`，不会进 git，也不要上传。
 

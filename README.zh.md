@@ -2,6 +2,8 @@
 
 [English](README.md) · **中文** · [Français](README.fr.md)
 
+**说明文档**：[功能介绍](docs/FEATURES.zh.md) · [扫描识别：从扫描书到题目](docs/SCAN.zh.md)
+
 给家里局域网用的学习网站：孩子做题，家长批改、看进度。服务器是一个 Go 程序，只用标准库；网页是原生 HTML、CSS、JavaScript，没有构建步骤，也没有数据库。功能介绍见 [docs/FEATURES.zh.md](docs/FEATURES.zh.md)。
 
 > **本仓库仅含应用框架**，不含任何教材、试卷、课程或答案。示例书里的 3 道题是为本项目自编的。请自备合法内容。

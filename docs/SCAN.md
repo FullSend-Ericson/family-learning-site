@@ -1,6 +1,6 @@
 # From a scanned book to questions on the site: reading, comparing, checking
 
-**English** · [中文](SCAN.zh.md) · [Français](SCAN.fr.md)
+[← Main page](../README.md) · **English** · [中文](SCAN.zh.md) · [Français](SCAN.fr.md)
 
 This is the procedure the original project really uses, written so that it depends on no particular book. The programs are in `p2/scan/`. **Only use books you have the right to use.** Pages, readings and answers stay in `run/scan/` and `content/`; they never go into git, and you should not upload them.
 

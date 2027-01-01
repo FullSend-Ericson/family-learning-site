@@ -1,6 +1,6 @@
 # Features
 
-**English** · [中文](FEATURES.zh.md) · [Français](FEATURES.fr.md)
+[← Main page](../README.md) · **English** · [中文](FEATURES.zh.md) · [Français](FEATURES.fr.md)
 
 What the program can do. Subjects, books and answers come from your own content; the repository only has a small sample.
 

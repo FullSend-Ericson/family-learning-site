@@ -1,6 +1,6 @@
 # 功能介绍
 
-[English](FEATURES.md) · **中文** · [Français](FEATURES.fr.md)
+[← 返回首页](../README.zh.md) · [English](FEATURES.md) · **中文** · [Français](FEATURES.fr.md)
 
 这里写的是程序能做什么。科目、书和答案来自你自己的内容，仓库里只有一个小示例。
 

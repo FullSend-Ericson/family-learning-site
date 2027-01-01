@@ -1,6 +1,6 @@
 # D’un livre numérisé aux questions du site : lire, comparer, vérifier
 
-[English](SCAN.md) · [中文](SCAN.zh.md) · **Français**
+[← Page principale](../README.fr.md) · [English](SCAN.md) · [中文](SCAN.zh.md) · **Français**
 
 Voici la méthode réellement utilisée par le projet d’origine, rédigée sans dépendre d’un livre particulier. Les programmes sont dans `p2/scan/`. **N’utilisez que des livres que vous avez le droit d’utiliser.** Les pages, les lectures et les réponses restent dans `run/scan/` et `content/` ; elles ne vont jamais dans git et ne doivent pas être mises en ligne.
 
